@@ -1,4 +1,4 @@
-package controller.admin;
+package controller;
 
 import dao.MovieDAO;
 import model.Movie;

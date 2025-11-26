@@ -7,6 +7,11 @@ public class User {
     private String email;
     private String role; 
 
+    // Empty constructor
+    public User() {
+    }
+
+    // Full constructor
     public User(int id, String username, String password, String email, String role) {
         this.id = id;
         this.username = username;

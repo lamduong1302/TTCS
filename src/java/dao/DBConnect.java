@@ -10,7 +10,15 @@ public class DBConnect {
     private static final String jdbcPassword = "";
 
     public static Connection getConnection() throws Exception {
-        Class.forName("com.mysql.cj.jdbc.Driver");
-        return DriverManager.getConnection(jdbcURL, jdbcUsername, jdbcPassword);
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            Connection conn = DriverManager.getConnection(jdbcURL, jdbcUsername, jdbcPassword);
+            System.out.println("Kết nối DB thành công!");
+            return conn;
+        } catch (Exception e) {
+            System.err.println("Lỗi kết nối DB:");
+            e.printStackTrace();
+            throw e;
+        }
     }
 }

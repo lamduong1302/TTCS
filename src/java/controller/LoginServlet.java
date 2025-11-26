@@ -1,4 +1,4 @@
-package servlet;
+package controller;
 
 import dao.UserDAO;
 import jakarta.servlet.*;

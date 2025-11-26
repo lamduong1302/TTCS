@@ -1,0 +1,19 @@
+{
+    "java.configuration.source": "21",
+    "java.configuration.target": "21",
+    "java.project.sourcePaths": [
+        "src\\java"
+    ],
+    "files.exclude": {
+        "**/nbproject": true,
+        "**/build": true,
+        "**/dist": true
+    },
+    "java.project.referencedLibraries": [
+        "d:\\New folder\\Downloads\\CinemaLTW - Copy (2)\\web\\WEB-INF\\lib\\jakarta.servlet.jsp.jstl-2.0.0.jar",
+        "d:\\New folder\\Downloads\\CinemaLTW - Copy (2)\\web\\WEB-INF\\lib\\jakarta.servlet.jsp.jstl-api-2.0.0.jar",
+        "c:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\lib\\jsp-api.jar",
+        "c:\\Program Files\\Apache Software Foundation\\Tomcat 10.1\\lib\\servlet-api.jar",
+        "d:\\New folder\\Downloads\\mysql-connector-j-9.3.0\\mysql-connector-j-9.3.0\\mysql-connector-j-9.3.0.jar"
+    ]
+}

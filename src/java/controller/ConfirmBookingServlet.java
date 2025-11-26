@@ -1,3 +1,5 @@
+package controller;
+
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,7 +23,6 @@ public class ConfirmBookingServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         int movieId = Integer.parseInt(request.getParameter("movieId"));
-        String showtime = request.getParameter("showtime"); 
         int quantity = Integer.parseInt(request.getParameter("quantity"));
         String[] selectedSeats = request.getParameterValues("selectedSeats");
 
@@ -33,6 +34,7 @@ public class ConfirmBookingServlet extends HttpServlet {
             return;
         }
 
+        @SuppressWarnings("unchecked")
         Map<Integer, CartItem> cart = (Map<Integer, CartItem>) session.getAttribute("cart");
         if (cart == null) {
             cart = new HashMap<>();

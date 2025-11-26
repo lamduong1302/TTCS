@@ -1,6 +1,13 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%
+    // Nếu truy cập trực tiếp JSP mà không qua servlet, redirect đến servlet
+    if (request.getAttribute("userList") == null) {
+        response.sendRedirect(request.getContextPath() + "/manage-users");
+        return;
+    }
+%>
 
 <!DOCTYPE html>
 <html>
@@ -50,7 +57,7 @@
         <h1>👤 Quản lý Người dùng</h1>
         <p>Đây là khu vực quản lý thông tin tài khoản người dùng của hệ thống.</p>
         
-        <a href="add-user.jsp" class="add-btn">➕ Thêm Người dùng Mới</a>
+        <a href="<%= request.getContextPath() %>/admin/user/form" class="add-btn">➕ Thêm Người dùng Mới</a>
 
         <table>
             <thead>
@@ -64,46 +71,26 @@
                 </tr>
             </thead>
             <tbody>
-                <%-- Vòng lặp JSTL để hiển thị danh sách người dùng --%>
-                <%-- 
-                <c:forEach var="user" items="${listUsers}">
+                <c:forEach var="user" items="${userList}">
                     <tr>
                         <td><c:out value="${user.id}" /></td>
                         <td><c:out value="${user.username}" /></td>
                         <td><c:out value="${user.email}" /></td>
                         <td><c:out value="${user.role}" /></td>
-                        <td><c:out value="${user.status}" /></td>
+                        <td>Hoạt động</td>
                         <td>
-                            <a href="edit-user?id=<c:out value='${user.id}' />" class="action-btn">Sửa</a>
-                            <a href="delete-user?id=<c:out value='${user.id}' />" class="action-btn" onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này?');">Xóa</a>
+                            <a href="<%= request.getContextPath() %>/admin/user/form?id=<c:out value='${user.id}' />" class="action-btn">Sửa</a>
+                            <a href="<%= request.getContextPath() %>/admin/user/delete?id=<c:out value='${user.id}' />" class="action-btn" onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này?');">Xóa</a>
                         </td>
                     </tr>
                 </c:forEach>
-                --%>
-
-                <%-- Dữ liệu mẫu để minh họa --%>
-                <tr>
-                    <td>1</td>
-                    <td>admin</td>
-                    <td>admin@example.com</td>
-                    <td>Quản trị viên</td>
-                    <td>Hoạt động</td>
-                    <td>
-                        <button class="action-btn">Sửa</button>
-                        <button class="action-btn">Xóa</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>nguyenvana</td>
-                    <td>vana@gmail.com</td>
-                    <td>Người dùng</td>
-                    <td>Hoạt động</td>
-                    <td>
-                        <button class="action-btn">Sửa</button>
-                        <button class="action-btn">Xóa</button>
-                    </td>
-                </tr>
+                <c:if test="${empty userList}">
+                    <tr>
+                        <td colspan="6" style="text-align: center;">
+                            Không có người dùng nào.
+                        </td>
+                    </tr>
+                </c:if>
             </tbody>
         </table>
         

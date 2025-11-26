@@ -34,7 +34,7 @@
 <div class="container my-4">
     <h2 class="mb-4">🎬 Danh sách phim</h2>
 
-    <a href="admin/Movie/add.jsp" class="btn btn-success mb-3">➕ Thêm phim mới</a>
+    <a href="<%= request.getContextPath() %>/movies?action=add" class="btn btn-success mb-3">➕ Thêm phim mới</a>
 
     <table class="table table-bordered table-hover">
         <thead class="table-dark text-center">

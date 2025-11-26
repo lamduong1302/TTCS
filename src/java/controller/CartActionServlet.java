@@ -24,6 +24,7 @@ public class CartActionServlet extends HttpServlet {
             int movieId = Integer.parseInt(movieIdStr);
 
             HttpSession session = request.getSession();
+            @SuppressWarnings("unchecked")
             Map<Integer, CartItem> cart = (Map<Integer, CartItem>) session.getAttribute("cart");
 
             if (cart == null) {

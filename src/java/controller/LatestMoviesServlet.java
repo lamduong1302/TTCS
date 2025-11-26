@@ -1,3 +1,5 @@
+package controller;
+
 import dao.MovieDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
