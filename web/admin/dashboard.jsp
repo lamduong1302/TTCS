@@ -57,7 +57,7 @@
         <div class="nav-links">
             <a href="<%= request.getContextPath() %>/movies?action=list">🎬 Quản lý Phim</a>
 
-            <a href="../admin/manage-users.jsp">👤 Quản lý Người dùng</a>
+            <a href="../admin/User/manage-users.jsp">👤 Quản lý Người dùng</a>
             <a href="../admin/manage-orders.jsp">🧾 Quản lý Đơn hàng</a>
             <a href="<%= request.getContextPath() %>/admin/revenue-report.jsp">📊 Thống kê Doanh thu</a>
 
