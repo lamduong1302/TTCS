@@ -3,19 +3,45 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/style.css</file>
-            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/admin/User/manage-users.jsp</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/PayPalCallbackServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/admin/cinema/list.jsp</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/HomeServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/dao/CartDAO.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/CartActionServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/ProcessPaymentServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/dao/RoomDAO.java</file>
             <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/admin/dashboard.jsp</file>
-            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/latest-movies.jsp</file>
-            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/META-INF/context.xml</file>
-            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/movie-detail.jsp</file>
-            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/MovieAdminServlet.java</file>
-            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/movie-list.jsp</file>
-            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/UserAdminServlet.java</file>
-            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/model/Movie.java</file>
-            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/home.jsp</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/MovieServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/CheckoutServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/PayPalPaymentServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/dao/ShowtimeSeatDAO.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/ConfirmBookingServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/RegisterServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/dao/DBConnect.java</file>
             <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/dao/UserDAO.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/dao/MovieDAO.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/booking.jsp</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/model/Showtime.java</file>
             <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/model/CartItem.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/OrderAdminServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/LatestMoviesServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/cart.jsp</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/model/Order.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/model/Seat.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/admin/revenue-report.jsp</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/admin/showtime/list.jsp</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/model/ShowtimeSeat.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/dao/SeatDAO.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/payment.jsp</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/MyTicketsServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/MovieListServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/model/Booking.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/VNPayCallbackServlet.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/movie-detail.jsp</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/movie-list.jsp</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/dao/CinemaDAO.java</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/web/home.jsp</file>
+            <file>file:/D:/New%20folder/Downloads/CinemaLTW%20-%20Copy%20(2)/src/java/controller/PaymentPageServlet.java</file>
         </group>
     </open-files>
 </project-private>

@@ -102,9 +102,9 @@ public class MovieServlet extends HttpServlet {
             movie.setTrailerUrl(request.getParameter("trailerUrl"));
             movie.setMainActors(request.getParameter("mainActors"));
             try {
-                movie.setPriceStandard(new java.math.BigDecimal(request.getParameter("priceStandard")));
+                movie.setDuration(Integer.parseInt(request.getParameter("duration")));
             } catch (Exception e) {
-                movie.setPriceStandard(java.math.BigDecimal.ZERO);
+                movie.setDuration(0);
             }
 
             movieDAO.addMovie(movie);
@@ -129,9 +129,9 @@ public class MovieServlet extends HttpServlet {
             movie.setTrailerUrl(request.getParameter("trailerUrl"));
             movie.setMainActors(request.getParameter("mainActors"));
             try {
-                movie.setPriceStandard(new java.math.BigDecimal(request.getParameter("priceStandard")));
+                movie.setDuration(Integer.parseInt(request.getParameter("duration")));
             } catch (Exception e) {
-                movie.setPriceStandard(java.math.BigDecimal.ZERO);
+                movie.setDuration(0);
             }
 
             movieDAO.updateMovie(movie);

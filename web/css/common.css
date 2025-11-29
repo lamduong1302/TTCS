@@ -1,0 +1,27 @@
+/* Common styles for all pages */
+:root {
+    --primary-pink: #c2185b;
+    --gradient-1: #c2185b;
+    --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+body {
+    background: var(--primary-pink) !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+}
+
+.footer {
+    background: rgba(26, 26, 26, 0.95) !important;
+    color: white;
+    padding: 40px 0;
+    margin-top: auto;
+    text-align: center;
+    width: 100%;
+}
+

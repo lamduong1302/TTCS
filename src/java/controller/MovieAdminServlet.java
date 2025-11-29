@@ -8,7 +8,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.util.List;
 
 @WebServlet("/admin/movie/*")
@@ -19,6 +18,14 @@ public class MovieAdminServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
         throws ServletException, IOException {
+        
+        // Check admin authentication
+        HttpSession session = request.getSession();
+        model.User admin = (model.User) session.getAttribute("user");
+        if (admin == null || !admin.isAdmin()) {
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
+            return;
+        }
         
         String action = request.getPathInfo();
         if (action == null) action = "/list";
@@ -41,6 +48,14 @@ public class MovieAdminServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
         throws ServletException, IOException {
+        // Check admin authentication
+        HttpSession session = request.getSession();
+        model.User admin = (model.User) session.getAttribute("user");
+        if (admin == null || !admin.isAdmin()) {
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
+            return;
+        }
+        
         String action = request.getPathInfo();
         if ("/save".equals(action)) {
             saveMovie(request, response);
@@ -53,7 +68,7 @@ public class MovieAdminServlet extends HttpServlet {
         throws ServletException, IOException {
         List<Movie> movies = movieDAO.getAllMovies();
         request.setAttribute("movies", movies);
-        request.getRequestDispatcher("/admin/movie/list.jsp").forward(request, response);
+        request.getRequestDispatcher("/admin/Movie/list.jsp").forward(request, response);
     }
 
     private void showForm(HttpServletRequest request, HttpServletResponse response)
@@ -72,7 +87,7 @@ public class MovieAdminServlet extends HttpServlet {
                 request.setAttribute("errorMessage", "ID phim không hợp lệ");
             }
         }
-        request.getRequestDispatcher("/admin/movie/form.jsp").forward(request, response);
+        request.getRequestDispatcher("/admin/Movie/form.jsp").forward(request, response);
     }
 
     private void deleteMovie(HttpServletRequest request, HttpServletResponse response)
@@ -96,32 +111,69 @@ public class MovieAdminServlet extends HttpServlet {
         String director = request.getParameter("director");
         String releaseYearStr = request.getParameter("releaseYear");
         String releaseDate = request.getParameter("releaseDate");
+        
+        // Parse id first for error handling
+        int id = 0;
+        if (idStr != null && !idStr.isEmpty()) {
+            try {
+                id = Integer.parseInt(idStr);
+            } catch (NumberFormatException e) {
+                // Will be handled later
+            }
+        }
+        
+        // Validate release year and release date match
+        if (releaseYearStr != null && !releaseYearStr.isEmpty() && 
+            releaseDate != null && !releaseDate.isEmpty()) {
+            try {
+                int releaseYear = Integer.parseInt(releaseYearStr);
+                java.time.LocalDate date = java.time.LocalDate.parse(releaseDate);
+                if (date.getYear() != releaseYear) {
+                    request.setAttribute("errorMessage", "Năm trong ngày phát hành (" + date.getYear() + 
+                        ") phải khớp với năm phát hành đã nhập (" + releaseYear + ").");
+                    if (id > 0) {
+                        Movie existingMovie = movieDAO.getMovieById(id);
+                        request.setAttribute("movie", existingMovie);
+                    }
+                    request.getRequestDispatcher("/admin/Movie/form.jsp").forward(request, response);
+                    return;
+                }
+            } catch (Exception e) {
+                // If parsing fails, continue with validation
+            }
+        }
         String posterUrl = request.getParameter("posterUrl");
         String description = request.getParameter("description");
         String viewsStr = request.getParameter("views");
         String trailerUrl = request.getParameter("trailerUrl");
         String mainActors = request.getParameter("mainActors");
-        String priceStandardStr = request.getParameter("priceStandard");
+        String durationStr = request.getParameter("duration");
 
         // Validate or parse params
-        int id = 0;
         int releaseYear = 0;
         int views = 0;
-        BigDecimal priceStandard = BigDecimal.ZERO;
+        int duration = 0;
         try {
             if (idStr != null && !idStr.isEmpty())
                 id = Integer.parseInt(idStr);
-            releaseYear = Integer.parseInt(releaseYearStr);
-            views = Integer.parseInt(viewsStr);
-            priceStandard = new BigDecimal(priceStandardStr);
+            if (releaseYearStr != null && !releaseYearStr.isEmpty())
+                releaseYear = Integer.parseInt(releaseYearStr);
+            if (viewsStr != null && !viewsStr.isEmpty())
+                views = Integer.parseInt(viewsStr);
+            if (durationStr != null && !durationStr.isEmpty())
+                duration = Integer.parseInt(durationStr);
         } catch (Exception e) {
-            request.setAttribute("errorMessage", "Dữ liệu nhập không hợp lệ");
-            request.getRequestDispatcher("/admin/movie/form.jsp").forward(request, response);
+            request.setAttribute("errorMessage", "Dữ liệu nhập không hợp lệ: " + e.getMessage());
+            if (id > 0) {
+                Movie existingMovie = movieDAO.getMovieById(id);
+                request.setAttribute("movie", existingMovie);
+            }
+            request.getRequestDispatcher("/admin/Movie/form.jsp").forward(request, response);
             return;
         }
 
         Movie movie = new Movie(id, title, genre, director, releaseYear, releaseDate,
-            posterUrl, description, views, trailerUrl, mainActors, priceStandard);
+            posterUrl, description, views, trailerUrl, mainActors, duration);
 
         boolean success;
         if (id > 0) {
@@ -135,7 +187,7 @@ public class MovieAdminServlet extends HttpServlet {
         } else {
             request.setAttribute("errorMessage", "Lỗi khi lưu dữ liệu");
             request.setAttribute("movie", movie);
-            request.getRequestDispatcher("/admin/movie/form.jsp").forward(request, response);
+            request.getRequestDispatcher("/admin/Movie/form.jsp").forward(request, response);
         }
     }
 }

@@ -1,7 +1,9 @@
 package controller;
 
 import dao.MovieDAO;
+import dao.ShowtimeDAO;
 import model.Movie;
+import model.Showtime;
 
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -13,10 +15,12 @@ import model.User;
 @WebServlet("/movie-detail")
 public class MovieDetailServlet extends HttpServlet {
     private MovieDAO movieDAO;
+    private ShowtimeDAO showtimeDAO;
 
     @Override
     public void init() throws ServletException {
         movieDAO = new MovieDAO();  
+        showtimeDAO = new ShowtimeDAO();
     }
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
         throws ServletException, IOException {
@@ -36,6 +40,9 @@ public class MovieDetailServlet extends HttpServlet {
 
                 List<Movie> related = movieDAO.getMoviesByGenreExcludeId(movie.getGenre(), movie.getId());
                 request.setAttribute("relatedMovies", related);
+                
+                List<Showtime> upcomingShowtimes = showtimeDAO.getUpcomingShowtimesByMovieId(id);
+                request.setAttribute("upcomingShowtimes", upcomingShowtimes);
 
                 request.setAttribute("trailerUrl", movie.getTrailerUrl());
                 request.setAttribute("mainActors", movie.getMainActors());

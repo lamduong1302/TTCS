@@ -24,6 +24,14 @@ public class LoginServlet extends HttpServlet {
             session.setAttribute("user", user);
             session.setAttribute("role", user.getRole());
 
+            // Load cart từ database
+            dao.CartDAO cartDAO = new dao.CartDAO();
+            java.util.Map<Integer, model.CartItem> cart = cartDAO.getCartByUserId(user.getId());
+            session.setAttribute("cart", cart);
+            
+            int totalQuantity = cart.values().stream().mapToInt(model.CartItem::getQuantity).sum();
+            session.setAttribute("cartCount", totalQuantity);
+
             if ("admin".equals(user.getRole())) {
                 response.sendRedirect("admin/dashboard.jsp");
             } else {

@@ -1,6 +1,7 @@
 package controller;
 
 import dao.MovieDAO;
+import dao.ShowtimeDAO;
 import model.Movie;
 import java.io.IOException;
 import java.util.List;
@@ -14,10 +15,12 @@ import jakarta.servlet.http.HttpServletResponse;
 public class HomeServlet extends HttpServlet {
 
     private MovieDAO dao;
+    private ShowtimeDAO showtimeDAO;
 
     @Override
     public void init() throws ServletException {
         dao = new MovieDAO();
+        showtimeDAO = new ShowtimeDAO();
     }
 
     @Override
@@ -41,8 +44,14 @@ public class HomeServlet extends HttpServlet {
         } else {
             List<Movie> featuredMovies = dao.getFeaturedMovies(4);
             List<Movie> newMovies = dao.getNewMovies(8);
+            List<Movie> todayMovies = showtimeDAO.getMoviesWithShowtimeToday();
+            List<Movie> todayMoviesPreview = todayMovies;
+            if (todayMovies != null && todayMovies.size() > 4) {
+                todayMoviesPreview = todayMovies.subList(0, 4);
+            }
             request.setAttribute("featuredMovies", featuredMovies);
             request.setAttribute("newMovies", newMovies);
+            request.setAttribute("todayMovies", todayMoviesPreview);
             request.getRequestDispatcher("home.jsp").forward(request, response);
         }
     }

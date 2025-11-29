@@ -1,46 +1,48 @@
 package controller;
 
-import dao.OrderDAO;
+import dao.BookingDAO;
+import dao.MovieDAO;
+import dao.CinemaDAO;
+import dao.RoomDAO;
+import dao.UserDAO;
+import model.Booking;
+import model.User;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
-import model.Order;
 
-@WebServlet(name="OrderAdminServlet", urlPatterns={"/manage-orders", "/admin/order/*"})
+@WebServlet("/manage-orders")
 public class OrderAdminServlet extends HttpServlet {
-    
-    private OrderDAO orderDAO = new OrderDAO();
+
+    private BookingDAO bookingDAO = new BookingDAO();
+    private MovieDAO movieDAO = new MovieDAO();
+    private CinemaDAO cinemaDAO = new CinemaDAO();
+    private RoomDAO roomDAO = new RoomDAO();
+    private UserDAO userDAO = new UserDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         
-        String pathInfo = request.getPathInfo();
-        String action = request.getParameter("action");
+        HttpSession session = request.getSession();
+        User admin = (User) session.getAttribute("user");
         
-        // Nếu là URL pattern /manage-orders (không có pathInfo)
-        if (pathInfo == null && action == null) {
-            listOrders(request, response);
+        if (admin == null || !admin.isAdmin()) {
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
             return;
         }
+
+        String action = request.getParameter("action");
         
-        // Nếu là URL pattern /admin/order/*
-        if (pathInfo != null) {
-            switch (pathInfo) {
-                case "/update-status":
-                    updateStatus(request, response);
-                    break;
-                case "/delete":
-                    deleteOrder(request, response);
-                    break;
-                default:
-                    listOrders(request, response);
-                    break;
-            }
+        if ("update-status".equals(action)) {
+            updateStatus(request, response);
+        } else if ("delete".equals(action)) {
+            deleteOrder(request, response);
         } else {
             listOrders(request, response);
         }
@@ -49,35 +51,31 @@ public class OrderAdminServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String pathInfo = request.getPathInfo();
-        
-        if (pathInfo != null && "/update-status".equals(pathInfo)) {
-            updateStatus(request, response);
-        } else {
-            listOrders(request, response);
-        }
+        doGet(request, response);
     }
 
     private void listOrders(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         
-        System.out.println("OrderAdminServlet: Đang lấy danh sách orders...");
+        List<Booking> bookings = bookingDAO.getAllBookings();
         
-        // Get all orders from DAO
-        List<Order> orderList = orderDAO.getAllOrders();
-        
-        // Kiểm tra null và khởi tạo ArrayList rỗng nếu cần
-        if (orderList == null) {
-            System.out.println("WARNING: orderList là null, khởi tạo ArrayList rỗng");
-            orderList = new java.util.ArrayList<>();
+        // Enrich bookings with additional info
+        for (Booking booking : bookings) {
+            if (booking.getMovieTitle() == null) {
+                booking.setMovieTitle(movieDAO.getMovieById(booking.getMovieId()).getTitle());
+            }
+            if (booking.getCinemaName() == null && booking.getCinemaId() > 0) {
+                booking.setCinemaName(cinemaDAO.getCinemaById(booking.getCinemaId()).getName());
+            }
+            if (booking.getRoomName() == null && booking.getRoomId() > 0) {
+                booking.setRoomName(roomDAO.getRoomById(booking.getRoomId()).getRoomName());
+            }
+            if (booking.getUsername() == null) {
+                booking.setUsername(userDAO.getUserById(booking.getUserId()).getUsername());
+            }
         }
         
-        System.out.println("OrderAdminServlet: Nhận được " + orderList.size() + " orders từ DAO");
-        
-        // Set attribute for JSP
-        request.setAttribute("orderList", orderList);
-        
-        // Forward to JSP view
+        request.setAttribute("bookings", bookings);
         request.getRequestDispatcher("/admin/manage-orders.jsp").forward(request, response);
     }
 
@@ -86,29 +84,31 @@ public class OrderAdminServlet extends HttpServlet {
         String idStr = request.getParameter("id");
         String status = request.getParameter("status");
         
-        if (idStr != null && !idStr.isEmpty() && status != null) {
+        if (idStr != null && status != null) {
             try {
                 int id = Integer.parseInt(idStr);
-                orderDAO.updateOrderStatus(id, status);
+                bookingDAO.updateBookingStatus(id, status);
             } catch (NumberFormatException e) {
-                // Ignore invalid ID
+                // Invalid ID
             }
         }
+        
         response.sendRedirect(request.getContextPath() + "/manage-orders");
     }
 
     private void deleteOrder(HttpServletRequest request, HttpServletResponse response)
             throws IOException {
         String idStr = request.getParameter("id");
-        if (idStr != null && !idStr.isEmpty()) {
+        
+        if (idStr != null) {
             try {
                 int id = Integer.parseInt(idStr);
-                orderDAO.deleteOrder(id);
+                bookingDAO.deleteBooking(id);
             } catch (NumberFormatException e) {
-                // Ignore invalid ID
+                // Invalid ID
             }
         }
+        
         response.sendRedirect(request.getContextPath() + "/manage-orders");
     }
 }
-

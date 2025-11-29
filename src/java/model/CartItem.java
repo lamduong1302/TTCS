@@ -9,8 +9,11 @@ public class CartItem {
     private int quantity;
     private String paymentStatus = "Chưa thanh toán"; 
     private List<String> seats;
-
+    private int showtimeId;
+    private int cinemaId;
+    private int roomId;
     private String ticketCode;
+    private java.math.BigDecimal showtimePrice; // Price from showtime, not movie
 
     public CartItem(Movie movie, int quantity) {
         this.movie = movie;
@@ -34,7 +37,10 @@ public class CartItem {
     }
 
     public double getTotalPrice() {
-        return movie.getPrice() * quantity;
+        if (showtimePrice != null) {
+            return showtimePrice.doubleValue() * quantity;
+        }
+        return 0.0;
     }
 
     public String getPaymentStatus() {
@@ -67,5 +73,37 @@ public class CartItem {
 
     public void setTicketCode(String ticketCode) {
         this.ticketCode = ticketCode;
+    }
+    
+    public int getShowtimeId() {
+        return showtimeId;
+    }
+    
+    public void setShowtimeId(int showtimeId) {
+        this.showtimeId = showtimeId;
+    }
+    
+    public int getCinemaId() {
+        return cinemaId;
+    }
+    
+    public void setCinemaId(int cinemaId) {
+        this.cinemaId = cinemaId;
+    }
+    
+    public int getRoomId() {
+        return roomId;
+    }
+    
+    public void setRoomId(int roomId) {
+        this.roomId = roomId;
+    }
+    
+    public java.math.BigDecimal getShowtimePrice() {
+        return showtimePrice;
+    }
+    
+    public void setShowtimePrice(java.math.BigDecimal showtimePrice) {
+        this.showtimePrice = showtimePrice;
     }
 }

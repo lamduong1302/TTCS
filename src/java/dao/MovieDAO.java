@@ -7,7 +7,7 @@ import model.Movie;
 
 public class MovieDAO {
     public boolean addMovie(Movie movie) {
-        String sql = "INSERT INTO movies (title, genre, director, release_year, release_date, poster_url, description, views, trailer_url, main_actors, price_standard) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO movies (title, genre, director, release_year, release_date, poster_url, description, views, trailer_url, main_actors, duration) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, movie.getTitle());
             ps.setString(2, movie.getGenre());
@@ -19,7 +19,7 @@ public class MovieDAO {
             ps.setInt(8, movie.getViews());
             ps.setString(9, movie.getTrailerUrl());
             ps.setString(10, movie.getMainActors());
-            ps.setBigDecimal(11, movie.getPriceStandard());
+            ps.setInt(11, movie.getDuration());
             return ps.executeUpdate() > 0;
         } catch (Exception e) {
             e.printStackTrace();
@@ -37,7 +37,7 @@ public class MovieDAO {
     }
 
     public boolean updateMovie(Movie movie) {
-        String sql = "UPDATE movies SET title=?, genre=?, director=?, release_year=?, release_date=?, poster_url=?, description=?, views=?, trailer_url=?, main_actors=?, price_standard=? WHERE id=?";
+        String sql = "UPDATE movies SET title=?, genre=?, director=?, release_year=?, release_date=?, poster_url=?, description=?, views=?, trailer_url=?, main_actors=?, duration=? WHERE id=?";
         try (Connection conn = getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, movie.getTitle());
             ps.setString(2, movie.getGenre());
@@ -49,7 +49,7 @@ public class MovieDAO {
             ps.setInt(8, movie.getViews());
             ps.setString(9, movie.getTrailerUrl());
             ps.setString(10, movie.getMainActors());
-            ps.setBigDecimal(11, movie.getPriceStandard());
+            ps.setInt(11, movie.getDuration());
             ps.setInt(12, movie.getId());
             return ps.executeUpdate() > 0;
         } catch (Exception e) {
@@ -84,6 +84,26 @@ public class MovieDAO {
     }
 
     private Movie extractMovieFromResultSet(ResultSet rs) throws SQLException {
+        // Đọc duration - xử lý cả NULL và trường hợp cột không tồn tại
+        int duration = 0;
+        try {
+            // Kiểm tra xem cột có tồn tại không
+            try {
+                rs.findColumn("duration");
+                // Cột tồn tại, đọc giá trị
+                int dur = rs.getInt("duration");
+                if (!rs.wasNull()) {
+                    duration = dur;
+                }
+            } catch (SQLException e) {
+                // Cột không tồn tại, dùng giá trị mặc định 0
+                duration = 0;
+            }
+        } catch (Exception e) {
+            // Lỗi khác, dùng giá trị mặc định
+            duration = 0;
+        }
+        
         return new Movie(
                 rs.getInt("id"),
                 rs.getString("title"),
@@ -96,7 +116,7 @@ public class MovieDAO {
                 rs.getInt("views"),
                 rs.getString("trailer_url"),
                 rs.getString("main_actors"),
-                rs.getBigDecimal("price_standard")
+                duration
         );
     }
 
@@ -256,7 +276,7 @@ public class MovieDAO {
         List<Movie> list = new ArrayList<>();
         String sql = "SELECT * FROM movies ORDER BY STR_TO_DATE(release_date, '%Y-%m-%d') DESC LIMIT ? OFFSET ?";
         try (Connection conn = getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+            PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, limit);
             ps.setInt(2, offset);
             try (ResultSet rs = ps.executeQuery()) {

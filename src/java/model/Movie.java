@@ -1,7 +1,5 @@
 package model;
 
-import java.math.BigDecimal;
-
 public class Movie {
 
     private int id;
@@ -15,11 +13,11 @@ public class Movie {
     private int views;
     private String trailerUrl;
     private String mainActors;
-    private BigDecimal priceStandard;  
+    private int duration; // Thời lượng phim (phút)
     
     public Movie() {
     }
-    public Movie(int id, String title, String genre, String director, int releaseYear, String releaseDate, String posterUrl, String description, int views, String trailerUrl, String mainActors, BigDecimal priceStandard) {
+    public Movie(int id, String title, String genre, String director, int releaseYear, String releaseDate, String posterUrl, String description, int views, String trailerUrl, String mainActors, int duration) {
         this.id = id;
         this.title = title;
         this.genre = genre;
@@ -31,7 +29,7 @@ public class Movie {
         this.views = views;
         this.trailerUrl = trailerUrl;
         this.mainActors = mainActors;
-        this.priceStandard = priceStandard;
+        this.duration = duration;
     }
 
 
@@ -113,16 +111,6 @@ public class Movie {
         this.mainActors = mainActors;
     }
     
-    public BigDecimal getPriceStandard() {
-        return priceStandard;
-    }
-    public void setPriceStandard(BigDecimal priceStandard) {
-        this.priceStandard = priceStandard;
-    }
-
-    public int getPrice() {
-        return priceStandard != null ? priceStandard.intValue() : 0;
-    }
 
     private int ticketsSold;
 
@@ -132,6 +120,24 @@ public class Movie {
 
     public void setTicketsSold(int ticketsSold) {
         this.ticketsSold = ticketsSold;
+    }
+    
+    public int getDuration() {
+        return duration;
+    }
+    
+    public void setDuration(int duration) {
+        this.duration = duration;
+    }
+    
+    public String getFormattedDuration() {
+        if (duration <= 0) return "Chưa cập nhật";
+        int hours = duration / 60;
+        int minutes = duration % 60;
+        if (hours > 0) {
+            return hours + "h " + minutes + " phút";
+        }
+        return minutes + " phút";
     }
 
 }
