@@ -1,23 +1,114 @@
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
-    <title>Đăng nhập</title>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - CGG Cinema</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #e50914;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        body {
+            background: var(--gradient-1);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h2 {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            padding: 12px 20px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(229, 9, 20, 0.25);
+        }
+        
+        .btn-login {
+            background: var(--gradient-2);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            color: white;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .register-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-    <div class="container mt-5" style="max-width: 400px;">
-        <h2 class="text-center mb-4">Đăng nhập</h2>
+    <div class="login-container">
+        <div class="login-header">
+            <h2><i class="bi bi-film"></i> CGG Cinema</h2>
+            <p class="text-muted">Đăng nhập vào tài khoản của bạn</p>
+        </div>
 
         <form method="post" action="login">
             <div class="mb-3">
-                <input type="text" name="username" class="form-control" placeholder="Tên đăng nhập" required>
+                <label class="form-label"><i class="bi bi-person"></i> Tên đăng nhập</label>
+                <input type="text" name="username" class="form-control" placeholder="Nhập tên đăng nhập" required>
             </div>
             <div class="mb-3">
-                <input type="password" name="password" class="form-control" placeholder="Mật khẩu" required>
+                <label class="form-label"><i class="bi bi-lock"></i> Mật khẩu</label>
+                <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu" required>
             </div>
-            <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+            <button type="submit" class="btn btn-login">
+                <i class="bi bi-box-arrow-in-right"></i> Đăng nhập
+            </button>
         </form>
 
         <%
@@ -25,14 +116,20 @@
             String success = (String) request.getAttribute("success");
         %>
         <% if (error != null) { %>
-            <div class="alert alert-danger mt-3"><%= error %></div>
+            <div class="alert alert-danger mt-3" role="alert">
+                <i class="bi bi-exclamation-triangle"></i> <%= error %>
+            </div>
         <% } else if (success != null) { %>
-            <div class="alert alert-success mt-3"><%= success %></div>
+            <div class="alert alert-success mt-3" role="alert">
+                <i class="bi bi-check-circle"></i> <%= success %>
+            </div>
         <% } %>
 
-        <div class="text-center mt-3">
-            <a href="register.jsp">Chưa có tài khoản? Đăng ký</a>
+        <div class="register-link">
+            <p class="mb-0">Chưa có tài khoản? <a href="register.jsp">Đăng ký ngay</a></p>
         </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
